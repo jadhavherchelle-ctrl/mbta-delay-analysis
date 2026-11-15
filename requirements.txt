@@ -1,0 +1,8 @@
+pandas
+requests
+mysql-connector-python
+python-dotenv
+matplotlib
+seaborn
+jupyter
+pyarrow

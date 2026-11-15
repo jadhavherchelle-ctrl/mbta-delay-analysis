@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Data (too large; re-downloadable via scripts)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.parquet
+*.csv.gz
+
+# Secrets
+.env
+
+# Misc
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
