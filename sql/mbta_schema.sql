@@ -78,8 +78,8 @@ CREATE TABLE weather_daily (
 -- Performance (owner: Santi)
 -- =========================================================
 
--- Hourly performance summary built from LAMP; scheduled values come from the
--- actual-vs-scheduled fields LAMP already provides
+-- Hourly performance summary built from LAMP; hourly counts and averages built from LAMP;
+-- schedule delay excludes ADDED trips and each trip’s first stop
 CREATE TABLE performance_hourly (
     perf_id                BIGINT       AUTO_INCREMENT PRIMARY KEY,
     service_date           DATE         NOT NULL,
@@ -88,11 +88,15 @@ CREATE TABLE performance_hourly (
     station_id             VARCHAR(30)  NOT NULL,
     direction_id           TINYINT      NOT NULL,
     trips_observed         INT          NOT NULL,
-    trips_scheduled        INT,
+    trips_added            INT          NOT NULL,
+    trips_measurable       INT          NOT NULL,
+    trips_late_5min        INT          NOT NULL,
+    trips_early_5min       INT          NOT NULL,
+    headway_rows           INT          NOT NULL,
+    trips_long_gap         INT          NOT NULL,
     avg_headway_sec        DECIMAL(8,1),
     scheduled_headway_sec  DECIMAL(8,1),
     avg_delay_sec          DECIMAL(8,1),
-    pct_on_time            DECIMAL(5,2),
     UNIQUE (service_date, hour_of_day, line_id, station_id, direction_id),
     FOREIGN KEY (service_date)          REFERENCES service_date(service_date),
     FOREIGN KEY (hour_of_day)           REFERENCES time_period(hour_of_day),
