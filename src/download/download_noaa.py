@@ -1,48 +1,30 @@
-"""Download daily Boston weather from NOAA CDO API (needs NOAA_TOKEN in .env).
-Request a free token: https://www.ncdc.noaa.gov/cdo-web/token
+"""Download daily Boston weather (Logan Airport) from NOAA NCEI -> data/raw/noaa_boston_raw.csv
+
+Uses the NCEI Access Data Service (daily-summaries / GHCN-Daily). No API token needed.
+Window matches the project: 2024-01-01 to 2025-12-31.
+
+Run from the repo root:  python -m src.download.download_noaa
 """
-import os
-import time
 import requests
-import pandas as pd
-from dotenv import load_dotenv
-from src.config import RAW_DIR, BOSTON_NOAA_STATION, START_YEAR, END_YEAR
+from src.config import RAW_DIR
 
-load_dotenv()
-URL = "https://www.ncdc.noaa.gov/cdo-web/api/v2/data"
-
-
-def fetch_year(year: int) -> list[dict]:
-    headers = {"token": os.environ["NOAA_TOKEN"]}
-    rows, offset = [], 1
-    while True:
-        params = {
-            "datasetid": "GHCND",
-            "stationid": BOSTON_NOAA_STATION,
-            "startdate": f"{year}-01-01",
-            "enddate": f"{year}-12-31",
-            "datatypeid": ["TMAX", "TMIN", "PRCP", "SNOW", "AWND"],
-            "units": "standard",
-            "limit": 1000,
-            "offset": offset,
-        }
-        r = requests.get(URL, headers=headers, params=params, timeout=60)
-        r.raise_for_status()
-        data = r.json().get("results", [])
-        if not data:
-            break
-        rows.extend(data)
-        offset += 1000
-        time.sleep(0.3)
-    return rows
-
+URL = "https://www.ncei.noaa.gov/access/services/data/v1"
+STATION = "USW00014739"            # Boston Logan International Airport
+START, END = "2024-01-01", "2025-12-31"
 
 if __name__ == "__main__":
+    params = {
+        "dataset": "daily-summaries",
+        "stations": STATION,
+        "startDate": START,
+        "endDate": END,
+        "dataTypes": "TMAX,TMIN,PRCP,SNOW,SNWD",
+        "units": "standard",       # Fahrenheit and inches
+        "format": "csv",
+    }
+    r = requests.get(URL, params=params, timeout=120)
+    r.raise_for_status()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    all_rows = []
-    for y in range(START_YEAR, END_YEAR + 1):
-        print("Fetching", y)
-        all_rows.extend(fetch_year(y))
-    df = pd.DataFrame(all_rows)
-    df.to_csv(RAW_DIR / "noaa_boston_raw.csv", index=False)
-    print("Saved", len(df), "rows")
+    out = RAW_DIR / "noaa_boston_raw.csv"
+    out.write_bytes(r.content)
+    print("Saved", out, "-", len(r.text.splitlines()) - 1, "days")
