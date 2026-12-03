@@ -1,0 +1,9 @@
+line_name,arrivals_measured,pct_arrivals_measured,avg_delay_sec,pct_over_5_min_late
+"Red Line",2732125,69.8,293,38.6
+"Green Line B",2261932,58.6,118,26.6
+"Green Line E",2765284,59.8,-30,22.8
+"Green Line C",2123902,61.5,40,18.8
+"Blue Line",2310494,85.1,154,18.5
+"Green Line D",2393489,57.6,-215,14.3
+"Orange Line",3195029,80.7,-16,9.5
+"Mattapan Line",933818,71.9,-8,5.7

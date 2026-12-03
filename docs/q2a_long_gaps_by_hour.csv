@@ -1,0 +1,24 @@
+hour_of_day,period_name,arrivals_with_headway,pct_long_gaps
+0,"Late Night",863364,16.90
+1,"Late Night",200241,33.11
+2,"Late Night",6657,32.90
+4,"Late Night",4558,4.65
+5,Early,489684,14.44
+6,"AM Peak",1208066,16.42
+7,"AM Peak",1361835,16.23
+8,"AM Peak",1372957,16.45
+9,Midday,1364081,17.14
+10,Midday,1314052,17.89
+11,Midday,1282602,18.06
+12,Midday,1282966,17.64
+13,Midday,1276211,17.23
+14,Midday,1302761,17.35
+15,"PM Peak",1341222,17.08
+16,"PM Peak",1354160,17.73
+17,"PM Peak",1352481,18.45
+18,"PM Peak",1364055,17.97
+19,Evening,1322605,18.27
+20,Evening,1257561,17.62
+21,Evening,1183251,16.79
+22,Evening,1143416,16.08
+23,"Late Night",1101333,15.94

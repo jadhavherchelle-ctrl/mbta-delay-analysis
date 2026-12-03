@@ -1,0 +1,13 @@
+period_name,day_type,arrivals_with_headway,pct_long_gaps
+"Late Night",Weekday,1585582,17.63
+"Late Night",Weekend,590656,18.72
+Early,Weekday,417383,14.49
+Early,Weekend,72301,14.15
+"AM Peak",Weekday,3101746,16.78
+"AM Peak",Weekend,841112,14.86
+Midday,Weekday,5962187,18.19
+Midday,Weekend,1860486,15.48
+"PM Peak",Weekday,4177406,18.23
+"PM Peak",Weekend,1234512,16.37
+Evening,Weekday,3683339,17.48
+Evening,Weekend,1223494,16.49
