@@ -11,7 +11,7 @@ def get_connection():
         host=os.getenv("DB_HOST", "localhost"),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME", "mbta"),
+        database=os.getenv("DB_NAME", "mbta_delays"),
     )
 
 
