@@ -11,7 +11,8 @@ USE mbta_delays;
 -- Reference tables (owner: Finch)
 -- =========================================================
 
--- One row per subway line or branch (Red, Orange, Blue, Green-B, Green-C, Green-D, Green-E, Mattapan)
+-- One row per subway line or branch (Red, Orange, Blue, Green-B, Green-C, Green-D, Green-E, Mattapan),
+-- plus Green-Trunk for the track the Green Line branches share (used by slow zones only)
 CREATE TABLE line (
     line_id      VARCHAR(20)  PRIMARY KEY,          -- GTFS route_id, e.g. 'Red', 'Green-B'
     line_name    VARCHAR(50)  NOT NULL,
@@ -47,20 +48,24 @@ CREATE TABLE direction (
 );
 
 -- One row per service date (MBTA service day runs past midnight)
+-- is_weekend is a generated (computed) column: it follows from day_of_week, so MySQL
+-- derives it instead of storing it. This removes the transitive dependency
+-- service_date -> day_of_week -> is_weekend that would otherwise break 3NF.
 CREATE TABLE service_date (
     service_date DATE         PRIMARY KEY,
     year         SMALLINT     NOT NULL,
     month        TINYINT      NOT NULL,
     day_of_week  TINYINT      NOT NULL,              -- 1 = Monday ... 7 = Sunday
-    is_weekend   TINYINT(1)   NOT NULL,
+    is_weekend   TINYINT(1)   AS (day_of_week >= 6) VIRTUAL NOT NULL,
     is_holiday   TINYINT(1)   NOT NULL DEFAULT 0
 );
 
 -- One row per service hour (0-27; hours past 23 belong to the previous service day)
+-- is_peak is generated from period_name for the same reason (hour_of_day -> period_name -> is_peak).
 CREATE TABLE time_period (
     hour_of_day  TINYINT      PRIMARY KEY,
     period_name  VARCHAR(20)  NOT NULL,              -- e.g. 'Early', 'AM Peak', 'Midday', 'PM Peak', 'Evening', 'Late Night'
-    is_peak      TINYINT(1)   NOT NULL DEFAULT 0
+    is_peak      TINYINT(1)   AS (period_name IN ('AM Peak', 'PM Peak')) VIRTUAL NOT NULL
 );
 
 -- Daily Boston weather from NOAA (Logan Airport station); one row per date (1:1 with service_date)

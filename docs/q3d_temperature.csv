@@ -1,0 +1,4 @@
+temperature,days,arrivals_measured,avg_delay_sec,pct_over_5_min_late,pct_long_gaps
+very cold (low 15F or below),13,298164,162,29.0,19.70
+hot (high 90F+),30,938486,99,24.0,18.95
+mild,667,17479423,41,20.0,17.21

@@ -13,6 +13,9 @@ data/processed/*
 *.parquet
 *.csv.gz
 
+# Built deliverables (zip, database backup): scripts/make_deliverables.sh
+dist/
+
 # Secrets
 .env
 

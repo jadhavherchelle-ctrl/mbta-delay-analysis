@@ -1,0 +1,6 @@
+precipitation,days,arrivals_with_headway,pct_long_gaps
+1 dry,472,16656639,17.40
+2 light rain (under 0.5 in),160,5529191,17.07
+3 heavy rain (0.5 in+),48,1644540,17.04
+4 light snow (under 1 in),16,517661,17.10
+5 heavy snow (1 in+),14,402173,19.10

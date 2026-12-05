@@ -1,0 +1,7 @@
+weather_type,time_of_day,arrivals_with_headway,pct_long_gaps
+dry,off-peak,10356983,17.44
+dry,peak,6299656,17.34
+rain,off-peak,4461193,17.23
+rain,peak,2712538,16.80
+snow,off-peak,577252,18.06
+snow,peak,342582,17.83
