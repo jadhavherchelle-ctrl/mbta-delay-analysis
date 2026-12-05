@@ -14,6 +14,7 @@ df = df[
 ].copy()
 
 branch_map = {
+    "Green Line Trunk": "Green-Trunk",
     "Blue Line": "Blue",
     "Orange Line": "Orange",
     "Red Line - Braintree": "Red",
