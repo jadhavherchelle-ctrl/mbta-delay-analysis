@@ -1,0 +1,11 @@
+slow_zone_id,line_name,start_date,end_date,duration_days
+228,Green Line D,2020-12-24,2024-03-08,1170
+230,Green Line C,2021-09-09,2024-03-07,910
+231,Green Line C,2021-09-23,2024-03-07,896
+234,Orange Line,2022-11-02,2024-11-01,730
+235,Red Line,2022-11-09,2024-09-27,688
+237,Red Line,2023-01-13,2024-11-11,668
+266,Green Line - Trunk (shared track),2023-03-10,2024-12-20,651
+232,Green Line - Trunk (shared track),2022-05-12,2024-01-29,627
+284,Orange Line,2023-03-20,2024-11-01,592
+288,Orange Line,2023-03-20,2024-11-01,592
