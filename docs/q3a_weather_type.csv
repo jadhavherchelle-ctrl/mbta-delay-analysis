@@ -1,0 +1,4 @@
+weather_type,days,arrivals_with_headway,pct_long_gaps,headway_ratio
+snow,30,919834,17.98,1.080
+dry,472,16656639,17.40,1.051
+rain,208,7173731,17.07,1.046

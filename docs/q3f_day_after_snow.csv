@@ -1,0 +1,5 @@
+day_type,days,arrivals_with_headway,pct_long_gaps,headway_ratio
+1 snow day,30,919834,17.98,1.080
+2 dry day after 1 in+ of snow,9,282787,18.91,1.090
+3 other dry day,463,16373852,17.38,1.050
+4 rain day (no snow),208,7173731,17.07,1.046
