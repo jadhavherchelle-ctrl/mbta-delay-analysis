@@ -52,8 +52,32 @@ try:
     cur.execute("SELECT COUNT(*) FROM slow_zone_detail")
     detail_count = cur.fetchone()[0]
 
+    cur.execute("""
+        SELECT direction_id FROM direction
+        WHERE line_id = 'Green-Trunk'
+    """)
+    if {r[0] for r in cur.fetchall()} != {0, 1}:
+        raise RuntimeError("Green-Trunk reference data is missing.")
+
+    cur.execute("SELECT slow_zone_id FROM slow_zone")
+    existing_ids = {r[0] for r in cur.fetchall()}
+
+    expected_old_ids = {
+        r[0] for r in zone_rows if r[1] != "Green-Trunk"
+    }
+
     if zone_count or detail_count:
-        raise RuntimeError("Tables already contain data. Import stopped.")
+        if (zone_count != 316 or detail_count != 35037
+                or existing_ids != expected_old_ids):
+            raise RuntimeError("Unexpected existing data. Import stopped.")
+
+    zone_rows = [
+        r for r in zone_rows if r[0] not in existing_ids
+    ]
+
+    detail_rows = [
+        r for r in detail_rows if r[0] not in existing_ids
+    ]
 
     cur.executemany("""
         INSERT INTO slow_zone
