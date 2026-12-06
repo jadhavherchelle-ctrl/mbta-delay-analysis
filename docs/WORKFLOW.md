@@ -8,11 +8,6 @@
 - Never commit `.env`, passwords, or raw data files.
 
 ## Ownership
-| Person | Focus |
-|---|---|
-| Santiago | LAMP performance data + schedule matching |
-| Arnav | GTFS schedules + alerts |
-| Alexander | Ridership, slow zones, NOAA weather |
-| Herchelle | MySQL schema, ER diagram, loading scripts |
+|
 
 (Rename/reassign as you like. Everyone shares queries and visualizations.)

@@ -1,6 +1,7 @@
 -- Q4: Does ridership affect performance?
 -- Needs ridership_hourly to be loaded. Ridership exists only for gated stations, and
 -- performance rows are first combined per station and hour so entries are not counted twice.
+-- Analysis window: Jan 1, 2024 through Dec 31, 2025.
 USE mbta_delays;
 
 -- Q4a: Split every station-hour into four equal
@@ -10,23 +11,32 @@ SELECT q.quartile,
        MIN(q.gated_entries) AS min_entries,
        MAX(q.gated_entries) AS max_entries,
        COUNT(*) AS station_hours,
-       ROUND(100 * SUM(q.long_gaps) / SUM(q.hw_rows), 2) AS pct_long_gaps
+       ROUND(100.0 * SUM(q.long_gaps) / SUM(q.hw_rows), 2) AS pct_long_gaps
 FROM (
-    SELECT a.service_date, a.hour_of_day, a.station_id, a.gated_entries,
-           a.long_gaps, a.hw_rows,
-           NTILE(4) OVER (ORDER BY a.gated_entries) AS quartile
+    SELECT a.*,
+           NTILE(4) OVER (
+               ORDER BY a.gated_entries, a.service_date, a.hour_of_day, a.station_id
+           ) AS quartile
     FROM (
         SELECT r.service_date, r.hour_of_day, r.station_id, r.gated_entries,
-               SUM(p.trips_long_gap) AS long_gaps,
-               SUM(p.headway_rows) AS hw_rows
+               p.long_gaps, p.hw_rows
         FROM ridership_hourly r
-        JOIN performance_hourly p
+        JOIN (
+            SELECT service_date, hour_of_day, station_id,
+                   SUM(trips_long_gap) AS long_gaps,
+                   SUM(headway_rows) AS hw_rows
+            FROM performance_hourly
+            WHERE service_date >= '2024-01-01'
+              AND service_date < '2026-01-01'
+            GROUP BY service_date, hour_of_day, station_id
+        ) p
           ON p.service_date = r.service_date
          AND p.hour_of_day = r.hour_of_day
          AND p.station_id = r.station_id
-        GROUP BY r.service_date, r.hour_of_day, r.station_id, r.gated_entries
+        WHERE r.service_date >= '2024-01-01'
+          AND r.service_date < '2026-01-01'
+          AND p.hw_rows > 0
     ) a
-    WHERE a.hw_rows > 0
 ) q
 GROUP BY q.quartile
 ORDER BY q.quartile;
