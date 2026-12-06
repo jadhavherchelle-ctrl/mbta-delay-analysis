@@ -2,7 +2,13 @@
 import pandas as pd
 from src.config import RAW_DIR, PROCESSED_DIR
 
-LINES = {"Red Line": "Red", "Orange Line": "Orange", "Blue Line": "Blue", "Mattapan Line": "Mattapan"}
+LINES = {
+    "Red Line": "Red",
+    "Orange Line": "Orange",
+    "Blue Line": "Blue",
+    "Green Line": "Green",
+    "Mattapan Line": "Mattapan",
+}
 
 if __name__ == "__main__":
     df = pd.concat([pd.read_csv(RAW_DIR / "gse_zip" / f"GSE_{y}.csv") for y in (2024, 2025)])
