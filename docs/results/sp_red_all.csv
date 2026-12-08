@@ -1,0 +1,2 @@
+line_id,start_date,end_date,headway_rows,long_gap_trips,long_gap_rate,headway_ratio,late_5min_rate
+Red,2024-01-01,2025-12-31,3583625,561862,15.68,1.062,38.21
