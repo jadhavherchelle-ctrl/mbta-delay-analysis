@@ -13,3 +13,4 @@ FROM slow_zone sz
 JOIN line l ON l.line_id = sz.line_id
 LEFT JOIN slow_zone_detail d ON d.slow_zone_id = sz.slow_zone_id
 GROUP BY l.line_id, l.line_name
+ORDER BY slow_zones DESC;
