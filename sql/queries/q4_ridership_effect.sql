@@ -41,6 +41,15 @@ FROM (
 GROUP BY q.quartile
 ORDER BY q.quartile;
 
+-- Q4 results reproduced from the cleaned project data, Jan 1, 2024 through Dec 31, 2025:
+-- quartile | min_entries | max_entries | station_hours | pct_long_gaps
+--         1 |           0 |          40 |        217290 |         17.06
+--         2 |          40 |         114 |        217290 |         15.32
+--         3 |         114 |         238 |        217290 |         16.67
+--         4 |         238 |        4082 |        217289 |         18.60
+-- The rate was highest in the busiest quartile, but did not increase steadily.
+-- Chart: figures/q4_ridership_effect.svg
+
 -- Q4 stored program: compare long-gap rates across ridership quartiles.
 DROP PROCEDURE IF EXISTS sp_ridership_effect;
 DELIMITER $$

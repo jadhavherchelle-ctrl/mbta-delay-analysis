@@ -1,4 +1,4 @@
--- Q7: How has performance changed over the project window (2024-2025)?
+wha-- Q7: How has performance changed over the project window (2024-2025)?
 USE mbta_delays;
 
 -- Q7a: Year over year (2024 vs 2025), how did each
