@@ -1,0 +1,5 @@
+quartile,min_entries,max_entries,station_hours,pct_long_gaps
+1,0,40,217290,17.06
+2,40,114,217290,15.32
+3,114,238,217290,16.67
+4,238,4082,217289,18.60
