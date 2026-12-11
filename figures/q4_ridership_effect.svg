@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.title{font-size:25px;font-weight:700}.sub{font-size:15px;fill:#4b5563}.axis{font-size:14px}.value{font-size:16px;font-weight:700}.count{font-size:13px;fill:#4b5563}.grid{stroke:#d9e0e8;stroke-width:1}.axisline{stroke:#64748b;stroke-width:1.5}</style>
+<text class="title" x="480" y="36" text-anchor="middle">Long-gap rate by ridership quartile</text>
+<text class="sub" x="480" y="61" text-anchor="middle">MBTA matched station-hours, 2024-2025</text>
+<line class="grid" x1="105" y1="490.0" x2="915" y2="490.0"/>
+<text class="axis" x="90" y="495.0" text-anchor="end">0%</text>
+<line class="grid" x1="105" y1="387.5" x2="915" y2="387.5"/>
+<text class="axis" x="90" y="392.5" text-anchor="end">5%</text>
+<line class="grid" x1="105" y1="285.0" x2="915" y2="285.0"/>
+<text class="axis" x="90" y="290.0" text-anchor="end">10%</text>
+<line class="grid" x1="105" y1="182.5" x2="915" y2="182.5"/>
+<text class="axis" x="90" y="187.5" text-anchor="end">15%</text>
+<line class="grid" x1="105" y1="80.0" x2="915" y2="80.0"/>
+<text class="axis" x="90" y="85.0" text-anchor="end">20%</text>
+<line class="axisline" x1="105" y1="80" x2="105" y2="490"/>
+<line class="axisline" x1="105" y1="490" x2="915" y2="490"/>
+<text class="axis" transform="translate(26 285.0) rotate(-90)" text-anchor="middle">Long gaps / observed headways (%)</text>
+<rect x="151.2" y="140.3" width="110" height="349.7" rx="4" fill="#9ecae1"/>
+<text class="value" x="206.2" y="130.3" text-anchor="middle">17.06%</text>
+<text class="axis" x="206.2" y="518" text-anchor="middle">Q1 (lowest entries)</text>
+<text class="count" x="206.2" y="541" text-anchor="middle">n=217,290 station-hours</text>
+<rect x="353.8" y="175.9" width="110" height="314.1" rx="4" fill="#6baed6"/>
+<text class="value" x="408.8" y="165.9" text-anchor="middle">15.32%</text>
+<text class="axis" x="408.8" y="518" text-anchor="middle">Q2 (middle entries)</text>
+<text class="count" x="408.8" y="541" text-anchor="middle">n=217,290 station-hours</text>
+<rect x="556.2" y="148.3" width="110" height="341.7" rx="4" fill="#3182bd"/>
+<text class="value" x="611.2" y="138.3" text-anchor="middle">16.67%</text>
+<text class="axis" x="611.2" y="518" text-anchor="middle">Q3 (middle entries)</text>
+<text class="count" x="611.2" y="541" text-anchor="middle">n=217,290 station-hours</text>
+<rect x="758.8" y="108.7" width="110" height="381.3" rx="4" fill="#08519c"/>
+<text class="value" x="813.8" y="98.7" text-anchor="middle">18.60%</text>
+<text class="axis" x="813.8" y="518" text-anchor="middle">Q4 (highest entries)</text>
+<text class="count" x="813.8" y="541" text-anchor="middle">n=217,289 station-hours</text>
+<text class="sub" x="480" y="575" text-anchor="middle">Long gap = actual headway over 1.5x scheduled; headways over 1 hour excluded.</text>
+</svg>
